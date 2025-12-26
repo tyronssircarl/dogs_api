@@ -392,15 +392,7 @@ The project follows all specified requirements:
 - Loading states
 - Footer with API credits
 
-## License
+## Screenshot
+<img width="674" height="685" alt="image" src="https://github.com/user-attachments/assets/d5a4ab9d-7569-44c5-93d0-2f2da1640335" />
 
-This project is created for educational purposes.
-
-## Author
-
-Created as part of a web development project.
-
-## Version
-
-Version 1.0.0
 
