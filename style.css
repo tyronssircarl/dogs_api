@@ -1,0 +1,350 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.dogApi-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.dogApi-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.dogApi-title {
+    font-size: 32px;
+    color: #333333;
+    font-weight: bold;
+}
+
+.dogApi-controls {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.dogApi-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dogApi-label {
+    font-size: 16px;
+    color: #333333;
+    font-weight: bold;
+}
+
+.dogApi-select {
+    height: 50px;
+    padding: 0 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #333333;
+    background-color: #ffffff;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.dogApi-select:focus {
+    outline: none;
+    border-color: #ff8c00;
+}
+
+.dogApi-btn {
+    height: 50px;
+    padding: 0 30px;
+    border: 2px solid #ff8c00;
+    border-radius: 5px;
+    background-color: #ff8c00;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.dogApi-btn:hover {
+    background-color: #ff7700;
+    border-color: #ff7700;
+}
+
+.dogApi-btn:active {
+    background-color: #e67300;
+}
+
+.dogApi-btn:disabled {
+    background-color: #cccccc;
+    border-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.dogApi-btn.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.dogApi-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 3px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: dogApiSpin 0.6s linear infinite;
+}
+
+@keyframes dogApiSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.dogApi-loading {
+    text-align: center;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.dogApi-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e0e0e0;
+    border-top-color: #ff8c00;
+    border-radius: 50%;
+    animation: dogApiSpin 0.8s linear infinite;
+}
+
+.dogApi-loading-text {
+    font-size: 18px;
+    color: #666666;
+}
+
+.dogApi-error {
+    background-color: #ffebee;
+    border: 2px solid #ff6b6b;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+    font-size: 16px;
+    text-align: center;
+}
+
+.dogApi-breeds {
+    margin-bottom: 30px;
+}
+
+.dogApi-breeds-title {
+    font-size: 24px;
+    color: #333333;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.dogApi-breeds-list {
+    background-color: #f8f8f8;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dogApi-breed-tag {
+    background-color: #ffffff;
+    border: 1px solid #ff8c00;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    color: #333333;
+    font-weight: bold;
+}
+
+.dogApi-results {
+    margin-bottom: 30px;
+}
+
+.dogApi-results-title {
+    font-size: 24px;
+    color: #333333;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.dogApi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.dogApi-card {
+    background-color: #f8f8f8;
+    border: 2px solid #ff8c00;
+    border-radius: 10px;
+    padding: 20px;
+    transition: box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.dogApi-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dogApi-card-title {
+    font-size: 20px;
+    color: #ff8c00;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+
+.dogApi-card-description {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.5;
+    margin: 0;
+    text-align: left;
+}
+
+.dogApi-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.dogApi-card-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.dogApi-detail-label {
+    font-size: 12px;
+    color: #999999;
+    font-weight: bold;
+}
+
+.dogApi-detail-value {
+    font-size: 14px;
+    color: #333333;
+    font-weight: bold;
+}
+
+.dogApi-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.dogApi-footer-text {
+    font-size: 14px;
+    color: #999999;
+}
+
+@media screen and (max-width: 768px) {
+    .dogApi-container {
+        padding: 20px;
+    }
+
+    .dogApi-title {
+        font-size: 28px;
+    }
+
+    .dogApi-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dogApi-select {
+        width: 100%;
+    }
+
+    .dogApi-btn {
+        width: 100%;
+    }
+
+    .dogApi-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .dogApi-container {
+        padding: 15px;
+    }
+
+    .dogApi-title {
+        font-size: 24px;
+    }
+
+    .dogApi-select {
+        height: 45px;
+        font-size: 14px;
+    }
+
+    .dogApi-btn {
+        height: 45px;
+        font-size: 14px;
+    }
+
+    .dogApi-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dogApi-breeds-title,
+    .dogApi-results-title {
+        font-size: 20px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .dogApi-title {
+        font-size: 20px;
+    }
+
+    .dogApi-breeds-title,
+    .dogApi-results-title {
+        font-size: 18px;
+    }
+}
+

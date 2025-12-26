@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dogApi-container">
+        <div class="dogApi-header">
+            <h1 class="dogApi-title">Dog API</h1>
+        </div>
+        
+        <div class="dogApi-controls">
+            <div class="dogApi-control-group">
+                <label for="dogApiCountSelect" class="dogApi-label">Number of Dogs:</label>
+                <select id="dogApiCountSelect" class="dogApi-select">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                    <option value="30">30</option>
+                    <option value="35">35</option>
+                </select>
+            </div>
+            <button id="dogApiFetchBtn" class="dogApi-btn dogApi-btn-fetch">Fetch Dogs</button>
+        </div>
+
+        <div class="dogApi-loading" id="dogApiLoading" style="display: none;">
+            <div class="dogApi-spinner"></div>
+            <p class="dogApi-loading-text">Loading...</p>
+        </div>
+
+        <div class="dogApi-error" id="dogApiError" style="display: none;">
+        </div>
+
+        <div class="dogApi-results" id="dogApiResults" style="display: none;">
+            <h2 class="dogApi-results-title">Dog Breeds</h2>
+            <div class="dogApi-grid" id="dogApiGrid">
+            </div>
+        </div>
+
+        <div class="dogApi-footer">
+            <p class="dogApi-footer-text">API Used Dog API</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
